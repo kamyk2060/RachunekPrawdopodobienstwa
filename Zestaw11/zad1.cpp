@@ -1,0 +1,33 @@
+#include <concepts>
+#include <iostream>
+
+template <typename T>
+requires std::integral<T>
+T gcd(T a, T b) {
+    return b == 0 ? a : gcd(b, a % b);
+}
+
+template <typename T>
+T gcd1(T a, T b) requires std::integral<T> {
+    return b == 0 ? a : gcd1(b, a % b);
+}
+
+template <std::integral T>
+T gcd2(T a, T b) {
+    return b == 0 ? a : gcd2(b, a % b);
+}
+
+auto gcd3(std::integral auto a, std::integral auto b) {
+    if (b == 0) return a;            
+    else return gcd3(b, a % b);
+}
+
+int main() {
+    std::cout << "gcd(100, 10) = " << gcd(100, 10) << '\n';
+    std::cout << "gcd1(100, 10) = " << gcd1(100, 10) << '\n';
+    std::cout << "gcd2(100, 10) = " << gcd2(100, 10) << '\n';
+    std::cout << "gcd3(100, 10) = " << gcd3(100, 10) << '\n';
+
+    // gcd(100.0, 10.0); // blad kompilacji - double nie spelnia konceptu std::integral
+    return 0;
+}
